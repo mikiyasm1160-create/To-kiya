@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday 🎉</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            width: 100%;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        h1 {
+            margin-top: 20px;
+            font-size: 40px;
+            animation: glow 2s infinite alternate;
+        }
+
+        img {
+            width: 200px;
+            border-radius: 20px;
+            margin-top: 20px;
+            box-shadow: 0 0 20px white;
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            background: gold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: orange;
+        }
+
+        #message {
+            display: none;
+            margin: 30px;
+            font-size: 22px;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px white; }
+            to { text-shadow: 0 0 30px gold; }
+        }
+    </style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<h1>🎉 Happy Birthday My Amazing Sister 🎉</h1>
+
+<!-- ADD YOUR REAL PHOTO HERE -->
+<img src="IMG_20260302_093208_70.jpg" alt="Us Together">
+
+<br>
+
+<button onclick="startSurprise()">Open Surprise 🎁</button>
+
+<div id="message">
+    You are the strongest, kindest, most beautiful sister ever ❤️<br>
+    I’m lucky to have you in my life 🌟<br>
+    May this year bring you success, happiness, and endless smiles 💕<br>
+    — From Your Brother
+</div>
+
+<script>
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+let particles = [];
+
+function startSurprise() {
+    document.getElementById("message").style.display = "block";
+    launchFireworks();
+}
+
+function launchFireworks() {
+    setInterval(() => {
+        for (let i = 0; i < 50; i++) {
+            particles.push({
+                x: canvas.width / 2,
+                y: canvas.height / 2,
+                speed: Math.random() * 5 + 2,
+                angle: Math.random() * 2 * Math.PI,
+                radius: Math.random() * 3 + 1,
+                alpha: 1
+            });
+        }
+    }, 800);
+}
+
+// Floating birthday text
+const birthdayText = "🎉 Happy Birthday! 🎉";
+let angle = 0;
+
+function animate() {
+    // Light trail for fireworks
+    ctx.fillStyle = "rgba(255, 200, 200, 0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Draw floating text
+    ctx.font = "bold 40px Arial";
+    ctx.textAlign = "center";
+    ctx.fillStyle = "rgba(255,255,255,0.9)";
+    ctx.fillText(birthdayText, canvas.width/2, canvas.height/4 + Math.sin(angle) * 10);
+    angle += 0.05;
+
+    // Fireworks particles
+    particles.forEach((p, index) => {
+        p.x += Math.cos(p.angle) * p.speed;
+        p.y += Math.sin(p.angle) * p.speed;
+        p.alpha -= 0.01;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(" 
+            + Math.floor(Math.random()*255) + "," 
+            + Math.floor(Math.random()*255) + "," 
+            + Math.floor(Math.random()*255) + "," 
+            + p.alpha + ")";
+        ctx.fill();
+
+        if (p.alpha <= 0) {
+            particles.splice(index, 1);
+        }
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
